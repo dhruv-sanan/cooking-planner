@@ -1,26 +1,220 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: #fdf6ec;
+  --color-surface: #ffffff;
+  --color-foreground: #2b1d12;
+  --color-primary: #c05621;
+  --color-primary-dark: #9c3d15;
+  --color-border: #e8d9c3;
+  --color-error: #b91c1c;
+  --color-success: #15803d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.counter-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(43, 29, 18, 0.06);
+}
+
+.counter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+  color: var(--color-foreground);
+}
+
+.counter-input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 0.95rem;
+}
+
+.counter-input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.counter-button-primary {
+  width: 100%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.counter-button-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.counter-button-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.counter-button-primary:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--color-primary-dark);
+}
+
+.glassbox-log {
+  background: #1a1410;
+  color: #b7f7c8;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.glassbox-title {
+  color: #7fa88a;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+}
+
+.glassbox-line {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.glassbox-timestamp {
+  color: #5c7a63;
+  flex-shrink: 0;
+}
+
+.meal-card {
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+  padding: 1rem;
+  background: #fffaf3;
+}
+
+.meal-type {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.meal-dish {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.meal-description {
+  font-size: 0.85rem;
+  color: #5c4a37;
+  margin-bottom: 0.5rem;
+}
+
+.meal-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.meal-rationale {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #7a6650;
+}
+
+.grocery-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.grocery-quantity {
+  color: #8a7862;
+  font-size: 0.8rem;
+}
+
+.grocery-cost {
+  font-weight: 600;
+}
+
+.substitution-row {
+  font-size: 0.85rem;
+  color: #5c4a37;
+}
+
+.substitution-reason {
+  color: #8a7862;
+}
+
+.budget-verdict {
+  border-radius: 0.625rem;
+  padding: 1rem;
+  border: 2px solid;
+}
+
+.budget-ok {
+  background: #f0faf3;
+  border-color: var(--color-success);
+}
+
+.budget-over {
+  background: #fef2f2;
+  border-color: var(--color-error);
+}
+
+.budget-headline {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.budget-numbers {
+  font-size: 0.85rem;
+  margin: 0.25rem 0;
+}
+
+.budget-notes {
+  font-size: 0.8rem;
+  color: #5c4a37;
+}
+
+.error-banner {
+  background: #fef2f2;
+  border: 2px solid var(--color-error);
+  color: var(--color-error);
+  border-radius: 0.625rem;
+  padding: 1rem;
+  font-weight: 600;
 }
